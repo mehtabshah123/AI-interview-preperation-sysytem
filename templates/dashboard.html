@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h2>Welcome, {{ user_name }}!</h2>
+    <a href="{{ url_for('setup_interview') }}" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start New Interview</a>
+</div>
+
+<div class="glass-card" style="padding: 1.5rem;">
+    <h3 style="margin-bottom: 1.5rem; color: var(--text-muted); font-weight: 500;">Your Recent Interviews</h3>
+    
+    {% if results %}
+        {% for r in results %}
+        <div class="result-card">
+            <div>
+                <h4 style="margin-bottom: 0.5rem; font-size: 1.1rem;">{{ r.role_name }} - {{ r.level_name }}</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem;">
+                    Date: {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+            </div>
+            <div style="text-align: right;">
+                <div style="margin-bottom: 0.5rem;">
+                    {% if r.status == 'Completed' %}
+                        <span class="badge badge-completed">Completed</span>
+                    {% else %}
+                        <span class="badge badge-progress">In Progress</span>
+                    {% endif %}
+                </div>
+                {% if r.status == 'Completed' %}
+                    <a href="{{ url_for('feedback', result_id=r.id) }}" class="btn" style="background: rgba(255,255,255,0.1); color: white; padding: 0.4rem 1rem; font-size: 0.85rem;">View Feedback</a>
+                {% else %}
+                    <a href="{{ url_for('interview', result_id=r.id) }}" class="btn btn-accent" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Resume</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 3rem 0; color: var(--text-muted);">
+            <i class="fa-solid fa-folder-open" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <p>No interviews taken yet. Start practicing now!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="interview-layout">
+    <!-- Interviewer Side (Disabled for Aptitude) -->
+    <div class="glass-card interviewer-panel" style="display: none;">
+        <h3 id="interviewer-name" style="font-size: 1.5rem; color: var(--text-main);">AI Interviewer</h3>
+        <p style="color: var(--accent); font-weight: 500; font-size: 0.9rem;" id="interviewer-status">Connecting...</p>
+        <div style="position: relative; margin: 2rem 0;">
+            <img src="https://ui-avatars.com/api/?name=AI&background=4F46E5&color=fff&size=250" alt="Interviewer" class="interviewer-avatar" id="interviewer-face">
+        </div>
+        <div class="controls" style="width: 100%; margin-top: auto;">
+            <button id="mic-btn" class="mic-btn" disabled title="Click to speak">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+        <p id="instruction-text" style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">Wait for the interviewer to finish speaking.</p>
+    </div>
+
+    <!-- Chat & MCQ Side -->
+    <div class="glass-card chat-panel" style="position: relative; display: flex; flex-direction: column; width: 100%; flex: 1;">
+        <div class="chat-header" style="padding-bottom:1rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1rem;">
+            <h2 style="color: var(--accent);">Aptitude Round</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">You have 60 seconds per question.</p>
+        </div>
+        <!-- Timer UI -->
+        <div id="timer-container" style="display: none; position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); color: var(--accent); font-weight: bold; z-index: 10;">
+            <i class="fa-regular fa-clock"></i> <span id="time-left">60</span>s
+        </div>
+        <!-- Problem Statement Display -->
+        <div id="aptitude-question-display" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: var(--accent); margin-top: 0; margin-bottom: 0.5rem;"><i class="fa-solid fa-clipboard-question"></i> Aptitude Question</h4>
+            <p id="aptitude-question-text" style="color: var(--text-main); font-size: 1.1rem; font-weight: 500; margin-bottom: 0;">Loading question...</p>
+        </div>
+        
+        <!-- MCQ Options Section -->
+        <div id="mcq-container" style="display: none; flex-direction: column; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="color: var(--text-main); font-weight: 500; margin-bottom: 0.5rem;">Select your answer:</p>
+            <div id="mcq-options" style="display: flex; flex-direction: column; gap: 0.5rem;"></div>
+            <button id="submit-mcq-btn" class="btn" style="margin-top: 0.5rem; padding: 0.5rem;">Submit Answer</button>
+        </div>
+        
+        <!-- Hidden Configs -->
+        <input type="hidden" id="result-id" value="{{ result_id }}">
+        <input type="hidden" id="page-type" value="Aptitude">
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/interview.js') }}?v=5.0"></script>
+{% endblock %}
+{% endblock %}

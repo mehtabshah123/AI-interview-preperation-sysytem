@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2>Interview Feedback <i class="fa-solid fa-square-check" style="color: var(--success);"></i></h2>
+        <p style="color: var(--text-muted);">Review your performance analysis.</p>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Back to Dashboard</a>
+</div>
+
+<div class="score-grid">
+    <div class="score-box" style="border-top: 3px solid var(--accent);">
+        <h3>Communication</h3>
+        <div class="score-val">
+            {% if answers %}
+                {{ (answers | map(attribute='communication_score') | sum / answers|length)|round|int }}%
+            {% else %}
+                0%
+            {% endif %}
+        </div>
+    </div>
+    <div class="score-box" style="border-top: 3px solid var(--primary);">
+        <h3>Confidence</h3>
+        <div class="score-val" style="color: var(--primary);">
+            {% if answers %}
+                {{ (answers | map(attribute='confidence_score') | sum / answers|length)|round|int }}%
+            {% else %}
+                0%
+            {% endif %}
+        </div>
+    </div>
+    <div class="score-box" style="border-top: 3px solid var(--success);">
+        <h3>Technical</h3>
+        <div class="score-val" style="color: var(--success);">
+            {% if answers %}
+                {{ (answers | map(attribute='technical_score') | sum / answers|length)|round|int }}%
+            {% else %}
+                0%
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="glass-card">
+    <h3 style="margin-bottom: 1.5rem;"><i class="fa-solid fa-clipboard-list"></i> Question Breakdown</h3>
+    
+    {% if answers %}
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+            {% for a in answers %}
+                <div style="background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 12px;">
+                    <h4 style="color: var(--text-main); font-size: 1.1rem; line-height: 1.4; margin-bottom: 1rem;">
+                        <span style="color: var(--accent);">Q{{ loop.index }}:</span> {{ a.question_text }}
+                    </h4>
+                    
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
+                        <div>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;">Your Answer:</p>
+                            <p style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; font-style: italic; color: #E2E8F0; line-height: 1.5;">
+                                "{{ a.user_answer }}"
+                            </p>
+                            
+                            {% if a.code_answer %}
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; margin-bottom: 0.3rem;">Code Submitted:</p>
+                            <pre style="background: #0f172a; padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); color: #fff; overflow-x: auto; font-family: monospace;"><code>{{ a.code_answer }}</code></pre>
+                            {% endif %}
+                            
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem; margin-bottom: 0.3rem;">AI Feedback:</p>
+                            <p style="color: var(--accent); font-size: 0.95rem;">
+                                <i class="fa-solid fa-lightbulb"></i> {{ a.feedback }}
+                            </p>
+                        </div>
+                        
+                        <div style="background: rgba(15, 23, 42, 0.8); padding: 1rem; border-radius: 8px;">
+                            <h5 style="color: var(--text-muted); margin-bottom: 0.8rem; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.5rem;">Score Card</h5>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <span>Communication:</span>
+                                <strong>{{ a.communication_score|int }}%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+                                <span>Confidence:</span>
+                                <strong>{{ a.confidence_score|int }}%</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Technical:</span>
+                                <strong>{{ a.technical_score|int }}%</strong>
+                            </div>
+                            {% if a.round_type in ['Aptitude', 'Coding'] %}
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                                <span>Result:</span>
+                                {% if a.is_correct %}
+                                <strong style="color: var(--success);"><i class="fa-solid fa-check"></i> Passed</strong>
+                                {% else %}
+                                <strong style="color: #ef4444;"><i class="fa-solid fa-xmark"></i> Failed</strong>
+                                {% endif %}
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="color: var(--text-muted);">No answers were recorded for this session.</p>
+    {% endif %}
+</div>
+{% endblock %}

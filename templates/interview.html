@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="interview-layout">
+    <!-- Interviewer Side -->
+    <div class="glass-card interviewer-panel">
+        <h3 id="interviewer-name" style="font-size: 1.5rem; color: var(--text-main);">AI Interviewer</h3>
+        <p style="color: var(--accent); font-weight: 500; font-size: 0.9rem;" id="interviewer-status">Connecting...</p>
+        
+        <div style="position: relative; margin: 2rem 0;">
+            <!-- Simple CSS avatar for face placeholder -->
+            <img src="https://ui-avatars.com/api/?name=AI&background=4F46E5&color=fff&size=250" alt="Interviewer" class="interviewer-avatar" id="interviewer-face">
+        </div>
+        
+        <div class="controls" style="width: 100%; margin-top: auto;">
+            <button id="mic-btn" class="mic-btn" disabled title="Click to speak">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+        <p id="instruction-text" style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">Wait for the interviewer to finish speaking.</p>
+    </div>
+
+    <!-- Chat Side -->
+    <div class="glass-card chat-panel" style="position: relative; display: flex; flex-direction: column;">
+        <!-- Timer UI -->
+        <div id="timer-container" style="display: none; position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); padding: 0.5rem 1rem; border-radius: 8px; border: 1px solid var(--border-color); color: var(--accent); font-weight: bold; z-index: 10;">
+            <i class="fa-regular fa-clock"></i> <span id="time-left">60</span>s
+        </div>
+        <div class="chat-history" id="chat-history">
+            <div style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: auto; margin-bottom: auto;">
+                <i class="fa-solid fa-comments" style="font-size: 2rem; opacity: 0.5; margin-bottom: 1rem; display: block;"></i>
+                Conversation will appear here...
+            </div>
+        </div>
+        
+        <!-- Code Editor Section (Hidden by Default) -->
+        <div id="code-editor-container" style="display: none; flex-direction: column; flex: 1; min-height: 300px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <label style="color: var(--accent); font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-code"></i> Code Editor</label>
+                <div>
+                    <span id="close-editor-btn" style="color: var(--text-muted); cursor: pointer; font-size: 0.8rem; margin-right: 1rem;"><i class="fa-solid fa-xmark"></i> Hide</span>
+                    <button id="submit-code-btn" class="btn" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">Run & Submit</button>
+                </div>
+            </div>
+            <textarea id="code-input" class="form-control" style="flex: 1; font-family: monospace; background: #0f172a; border-color: rgba(255,255,255,0.1); resize: none;" placeholder="Write your Python code here..."></textarea>
+        </div>
+
+        <!-- MCQ Options Section -->
+        <div id="mcq-container" style="display: none; flex-direction: column; gap: 0.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <p style="color: var(--text-main); font-weight: 500; margin-bottom: 0.5rem;">Select your answer:</p>
+            <div id="mcq-options" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <!-- Radio buttons injected by JS -->
+            </div>
+            <button id="submit-mcq-btn" class="btn" style="margin-top: 0.5rem; padding: 0.5rem;">Submit Answer</button>
+        </div>
+        
+        <!-- Hidden Result ID -->
+        <input type="hidden" id="result-id" value="{{ result_id }}">
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/interview.js') }}"></script>
+{% endblock %}
+{% endblock %}

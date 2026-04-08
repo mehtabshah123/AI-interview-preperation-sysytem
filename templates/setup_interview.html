@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 2rem auto;">
+    <div class="glass-card">
+        <h2>Setup Your Interview</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">Select the role and experience level you want to practice for.</p>
+        
+        <form method="POST" action="{{ url_for('setup_interview') }}">
+            <div class="form-group">
+                <label>Select Role</label>
+                <select name="role_id" class="form-control" required style="cursor: pointer;">
+                    {% for role in roles %}
+                        <option value="{{ role.id }}">{{ role.role_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Select Level</label>
+                <select name="level_id" class="form-control" required style="cursor: pointer;">
+                    {% for level in levels %}
+                        <option value="{{ level.id }}">{{ level.level_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Select Mode</label>
+                <select name="mode" class="form-control" required style="cursor: pointer;">
+                    <option value="Full">Full Interview (Sequential: Aptitude → Tech → Coding → HR)</option>
+                    
+                    <option value="HR">Practice Only: HR</option>
+                </select>
+            </div>
+            
+            <div style="background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 8px; padding: 1rem; margin-top: 2rem; margin-bottom: 1.5rem;">
+                <h4 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 0.9rem;"><i class="fa-solid fa-circle-info"></i> Instructions</h4>
+                <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">Ensure your microphone is connected. The AI interviewer will ask you sequential questions. Click the mic button to start recording your answer, and click it again to stop.</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;"><i class="fa-solid fa-play"></i> Start Interview Now</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

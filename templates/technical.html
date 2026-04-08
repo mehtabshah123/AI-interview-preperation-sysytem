@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="interview-layout">
+    <!-- Interviewer Side (Disabled for Technical) -->
+    <div class="glass-card interviewer-panel" style="display: none;">
+        <h3 id="interviewer-name" style="font-size: 1.5rem; color: var(--text-main);">AI Interviewer</h3>
+        <p style="color: var(--accent); font-weight: 500; font-size: 0.9rem;" id="interviewer-status">Connecting...</p>
+        <div style="position: relative; margin: 2rem 0;">
+            <img src="https://ui-avatars.com/api/?name=AI&background=4F46E5&color=fff&size=250" alt="Interviewer" class="interviewer-avatar" id="interviewer-face">
+        </div>
+        <div class="controls" style="width: 100%; margin-top: auto;">
+            <button id="mic-btn" class="mic-btn" disabled title="Click to speak">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+        <p id="instruction-text" style="color: var(--text-muted); font-size: 0.85rem; text-align: center;">Wait for the interviewer to finish speaking.</p>
+    </div>
+
+    <!-- Code Editor Side -->
+    <div class="glass-card chat-panel" style="position: relative; display: flex; flex-direction: column; width: 100%; flex: 1;">
+        <div class="chat-header" style="padding-bottom:1rem; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 1rem;">
+            <h2 style="color: var(--accent);">Technical / Coding Round</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Review the prompt and write your logic below.</p>
+        </div>
+        
+        <!-- Problem Statement Display -->
+        <div id="technical-question-display" style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid rgba(255,255,255,0.1);">
+            <h4 style="color: var(--accent); margin-top: 0; margin-bottom: 0.5rem;"><i class="fa-solid fa-clipboard-question"></i> Problem Statement</h4>
+            <p id="technical-question-text" style="color: var(--text-main); font-size: 0.95rem; margin-bottom: 0;">Loading question...</p>
+        </div>
+        
+        <!-- Code Editor Section: Persistently Shown -->
+        <div id="code-editor-container" style="display: flex; flex-direction: column; flex: 1; min-height: 300px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                <label style="color: var(--accent); font-weight: 600; font-size: 0.9rem;"><i class="fa-solid fa-code"></i> Code Editor</label>
+                <div>
+                    <button id="submit-code-btn" class="btn btn-primary" style="padding: 0.25rem 0.75rem; font-size: 0.85rem;">Run & Submit</button>
+                </div>
+            </div>
+            <textarea id="code-input" class="form-control" style="flex: 1; font-family: monospace; background: #0f172a; border-color: rgba(255,255,255,0.1); resize: none;" placeholder="Write your Python code here..."></textarea>
+        </div>
+        
+        <div class="chat-history" id="chat-history" style="display: none;"></div>
+        
+        <!-- Hidden Configs -->
+        <input type="hidden" id="result-id" value="{{ result_id }}">
+        <input type="hidden" id="page-type" value="Technical">
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/interview.js') }}?v=5.0"></script>
+{% endblock %}
+{% endblock %}
